@@ -3,11 +3,12 @@ kaboom({
     height: 720
 })
 
-loadSprite('background-0', 'assests/background_0.png')
-loadSprite('background-1', 'assests/background_1.png')
-loadSprite('background-2', 'assests/background_2.png')
+loadSprite('background-0', 'assets/background_0.png')
+loadSprite('background-1', 'assets/background_1.png')
+loadSprite('background-2', 'assets/background_2.png')
+
 add([
-    spirte('background-0'),
+    sprite('background-0'),
     fixed(),
-    scale(5)
-])
+    scale(4)
+]) 
