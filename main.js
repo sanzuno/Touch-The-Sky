@@ -112,7 +112,7 @@ const map = addLevel([
     }
 })
 
-map.use(scale(3))
+map.use(scale(4))
 const player = add([
     sprite('idle-sprite'),
     scale(2),
@@ -144,4 +144,33 @@ onKeyDown('right', () => {
 onKeyRelease('right', () => {
     player.use(sprite('idle-sprite'))
     player.play('idle-anim')
+})
+
+onKeyDown('left', () => {
+    if (player.curAnim() !== 'run-anim' && player.isGrounded()) {
+        player.use(sprite('run-sprite'))
+        player.play('run-anim')
+    }
+    if(player.direction !== 'left') player.direction = 'left'
+
+    player.move(-player.speed, 0)
+})
+
+onKeyRelease('left', () => {
+    player.use(sprite('idle-sprite'))
+    player.play('idle-anim')
+})
+
+onKeyPress('up', () => {
+    if (player.isGrounded()) {
+        player.jump()
+    }
+})
+camScale(1.5)
+
+onUpdate(() => {
+    if (player.curAnim() !== 'run-anim' && player.isGrounded()) {
+        player.use(sprite('idle-sprite'))
+        player.play('idle-anim')
+    }
 })
