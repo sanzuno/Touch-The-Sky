@@ -16,6 +16,15 @@ loadSpriteAtlas('assets/tileset.png',{
     'ground-deep': { x: 0, y: 144, width: 16, height: 16},
 })
 
+loadSprite('idle-sprite', 'assets/idle.png', {
+    sliceX: 8, sliceY: 1,
+    anims: { 'idle-anim': { from: 0, to: 7, loop:true }}
+})
+loadSprite('run-sprite', 'assets/Run.png', {
+    sliceX: 8, sliceY: 1,
+    anims: { 'run-anim': { from: 0, to: 7, loop: true }}
+})
+
 add([
     sprite('background-0'),
     fixed(),
