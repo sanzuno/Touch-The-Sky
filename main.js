@@ -3,43 +3,81 @@ kaboom({
     height: 720
 })
 
+loadSpriteAtlas('assets/tileset.png', {
+    'platform-left': { x: 82, y: 64, width: 16,
+        height: 8
+    },
+    'platform-middle': {
+        x: 112,
+        y: 64,
+        width: 16,
+        height: 8
+    },
+    'platform-right': {
+        x: 142,
+        y: 64,
+        width: 16,
+        height: 8
+    },
+    'smaller-tree': {
+        x: 0,
+        y: 80,
+        width: 60,
+        height: 65
+    },
+    'bigger-tree': {
+        x: 170,
+        y: 10,
+        width: 115,
+        height: 200
+    },
+    'ground': {
+        x: 80,
+        y: 144,
+        width: 16,
+        height: 16
+    },
+    'ground-deep': {
+        x: 0,
+        y: 144,
+        width: 16,
+        height: 16
+    }
+})
+
 loadSprite('background-0', 'assets/background_0.png')
 loadSprite('background-1', 'assets/background_1.png')
 loadSprite('background-2', 'assets/background_2.png')
-loadSpriteAtlas('assets/tileset.png',{
-    'platform-left': { x: 82, y: 64, width: 16, height: 8 },
-    'platform-middle': { x: 112, y: 64, width: 16, height: 8 },
-    'platform-right': { x: 142, y: 64, width: 16, height: 8 },
-    'smaller-tree': { x: 0, y: 80, width: 60, height: 65 },
-    'bigger-tree': { x: 170, y: 10, width: 115, height: 200 },
-    'ground': { x: 80, y: 144, width: 16, height: 16},
-    'ground-deep': { x: 0, y: 144, width: 16, height: 16},
-})
-
-loadSprite('idle-sprite', 'assets/idle.png', {
-    sliceX: 8, sliceY: 1,
-    anims: { 'idle-anim': { from: 0, to: 7, loop:true }}
+loadSprite('idle-sprite', 'assets/Idle.png', {
+    sliceX: 8,
+    sliceY: 1,
+    anims: { 'idle-anim': { from: 0, to: 7, loop: true }}
 })
 loadSprite('run-sprite', 'assets/Run.png', {
-    sliceX: 8, sliceY: 1,
+    sliceX: 8,
+    sliceY: 1,
     anims: { 'run-anim': { from: 0, to: 7, loop: true }}
 })
+
 loadSprite('jump-sprite', 'assets/Jump.png', {
-    sliceX: 2, sliceY: 1,
+    sliceX: 2,
+    sliceY: 1,
     anims: { 'jump-anim': { from: 0, to: 1, loop: true }}
 })
+
 loadSprite('fall-sprite', 'assets/Fall.png', {
-    sliceX: 2, sliceY: 1,
-    anims: { 'fall-anim': { from: 0, to: 1, loop: true }}
+    sliceX: 2,
+    sliceY: 1,
+    anims: { 'fall-anim' : { from: 0, to: 1, loop: true }}
 })
 
 setGravity(1000)
 
 add([
     sprite('background-0'),
-    fixed(),
+    fixed(), 
     scale(4)
-]) 
+])
 
 add([
     sprite('background-0'),
@@ -77,18 +115,11 @@ add([
 const tree = add([
     sprite('smaller-tree'),
     scale(4),
-    pos(10, 850)
+    pos(40, 850)
 ])
 
-const biggerTree = add([
-    sprite('bigger-tree'),
-    scale(5),
-    pos(900,700)
-])
-
-const map = addLevel(
-    [
-    '5         012          012               012          5',
+const map = addLevel([
+'5         012          012               012          5',
     '5                                                     5',
     '5    012       012                012                 5',
     '5                                          012        5',
@@ -114,16 +145,48 @@ const map = addLevel(
     tileWidth: 16,
     tileHeight: 16,
     tiles: {
-        0: () => [sprite('platform-left'), area(), body({isStatic: true})],
-        1: () => [sprite('platform-middle'), area(), body({isStatic: true})],
-        2: () => [sprite('platform-right'), area(), body({isStatic: true})],
-        3: () => [sprite('ground'), area(), body({isStatic: true})],
-        4: () => [sprite('ground-deep'), area(), body({isStatic: true})],
-        5: () => [rect(16, 16), opacity(0), area(), body({isStatic: true})],
+        0: () => [
+            sprite('platform-left'),
+            area(),
+            body({isStatic: true})
+        ],
+        1: () => [
+            sprite('platform-middle'),
+            area(),
+            body({isStatic: true})
+        ],
+        2: () => [
+            sprite('platform-right'),
+            area(),
+            body({isStatic: true})
+        ],
+        3: () => [
+            sprite('ground'),
+            area(),
+            body({isStatic: true})
+        ],
+        4: () => [
+            sprite('ground-deep'),
+            area(),
+            body({isStatic: true})
+        ],
+        5: () => [
+            rect(16, 16),
+            opacity(0),
+            area(),
+            body({isStatic: true})
+        ]
     }
 })
 
 map.use(scale(4))
+
+const biggerTree = add([
+    sprite('bigger-tree'),
+    scale(4),
+    pos(900,850)
+])
+
 const player = add([
     sprite('idle-sprite'),
     scale(2),
@@ -142,7 +205,7 @@ const player = add([
 player.play('idle-anim')
 
 onKeyDown('right', () => {
-    if(player.curAnim() !== 'run-anim' && player.isGrounded()) {
+    if (player.curAnim() !== 'run-anim' && player.isGrounded()) {
         player.use(sprite('run-sprite'))
         player.play('run-anim')
     }
@@ -162,7 +225,8 @@ onKeyDown('left', () => {
         player.use(sprite('run-sprite'))
         player.play('run-anim')
     }
-    if(player.direction !== 'left') player.direction = 'left'
+
+    if (player.direction !== 'left') player.direction = 'left'
 
     player.move(-player.speed, 0)
 })
@@ -177,6 +241,7 @@ onKeyPress('space', () => {
         player.jump()
     }
 })
+
 camScale(1.5)
 
 onUpdate(() => {
@@ -204,17 +269,17 @@ onUpdate(() => {
         player.play('idle-anim')
     }
 
-    if (player.curAnim() !== 'jump-anim' && !player.isGrounded() && player.heightDelta > 0)  {
+    if (player.curAnim() !== 'jump-anim' && !player.isGrounded() && player.heightDelta > 0) {
         player.use(sprite('jump-sprite'))
         player.play('jump-anim')
     }
-    
+
     if (player.curAnim() !== 'fall-anim' && !player.isGrounded() && player.heightDelta < 0) {
         player.use(sprite('fall-sprite'))
         player.play('fall-anim')
     }
 
-    if (player.direction == 'left') {
+    if (player.direction === 'left') {
         player.flipX = true
     } else {
         player.flipX = false
