@@ -15,15 +15,6 @@ loadSpriteAtlas('assets/tileset.png',{
     'ground': { x: 80, y: 144, width: 16, height: 16},
     'ground-deep': { x: 0, y: 144, width: 16, height: 16},
 })
-loadSprite("left", "./assets/Arrow_Left_Key_Dark.png")
-loadSprite("right", "./assets/Arrow_Right_Key_Dark.png")
-loadSprite("space", "./assets/Space_Key_Dark.png")
-
-const scenes = {
-    menu: () => {
-        uiManager.displayMainMenu()
-    }
-}
 
 loadSprite('idle-sprite', 'assets/idle.png', {
     sliceX: 8, sliceY: 1,
@@ -86,17 +77,20 @@ add([
 const tree = add([
     sprite('smaller-tree'),
     scale(4),
-    pos(10, 720)
+    pos(10, 850)
 ])
 
 const biggerTree = add([
     sprite('bigger-tree'),
     scale(5),
-    pos(900,500)
+    pos(900,700)
 ])
 
 const map = addLevel(
-[   '5    012       012                012                 5',
+    [
+    '5         012          012               012          5',
+    '5                                                     5',
+    '5    012       012                012                 5',
     '5                                          012        5',
     '5                                                     5',
     '5          012                                        5',
